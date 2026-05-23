@@ -1,0 +1,38 @@
+# --------------------------------------------------
+# Virtual Environments (your backend venv)
+# --------------------------------------------------
+backend + ai/backend_venv_latest/
+backend + ai/project_venv/
+backend + ai/test_venv/
+backend + ai/.vscode/
+
+# If you accidentally create other venvs
+venv/
+*/venv/
+*/backend_venv*/
+*/backend_venv_latest/
+
+# --------------------------------------------------
+# Node modules (very large)
+# --------------------------------------------------
+SmartCart/node_modules/
+
+# --------------------------------------------------
+# Playwright cache (very large)
+# --------------------------------------------------
+playwright/.cache/
+test-results/
+
+# --------------------------------------------------
+# Python cache (not needed, but small)
+# --------------------------------------------------
+__pycache__/
+*.pyc
+
+
+.new_git_backup
+.git_back
+
+debug_output.html
+test.py
+

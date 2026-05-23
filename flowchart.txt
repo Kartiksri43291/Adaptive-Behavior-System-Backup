@@ -1,0 +1,63 @@
+ ┌─────────────────────────────┐
+ │      USER TYPES QUERY       │
+ └──────────────┬──────────────┘
+                │
+                v
+ ┌─────────────────────────────┐
+ │     FRONTEND → /api/search  │
+ └──────────────┬──────────────┘
+                │
+                v
+       ┌──────────────────────┐
+       │ BACKEND CLASSIFIES   │
+       └───────┬──────────────┘
+               │
+     ┌─────────┴──────────┐
+     │                    │
+     v                    v
+CATEGORY QUERY     PRODUCT-SPECIFIC
+     │                    │
+LOAD LOCAL JSON      CALL GEMINI
+     │                    │
+RETURN RESULTS     GET SELECTORS
+                         │
+                         v
+               SCRAPE FLIPKART (IF NEW)
+                         │
+                         v
+                 SAVE new_products.json
+                         │
+                         v
+              RETURN RESULTS TO FRONTEND
+                         │
+                         v
+       FRONTEND DISPLAYS + INFINITE SCROLL
+                         │
+                         v
+       USER LEAVES PAGE → SEND BEHAVIOR
+                         │
+                         v
+    /track_user_behavior (time, scroll, clicks)
+                         │
+                         v
+         COMPUTE WEIGHT USING SIGMOID
+                         │
+                         v
+        session = embedding * weight
+                         │
+                         v
+overall = session + past_embedding
+                         │
+                         v
+       SAVE past_user_embedding.json
+                         │
+                         v
+     QDRANT SEARCH → TOP SIMILAR PRODUCTS
+                         │
+                         v
+       SAVE user_interest.json (AI PICKS)
+
+
+
+for the first time , remove all the content of the user_behaviour.json(make it empty)
+Delete the file past_user_embeddings.json, user_interest.json 

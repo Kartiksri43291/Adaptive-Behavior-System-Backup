@@ -1,0 +1,48 @@
+
+Steps to run the project:
+
+First
+Run the docker app and wait till the engine starts
+
+Then:
+write these (IN command prompt) of window system 
+
+1) rmdir /s /q "C:\Users\Kartik\qdrant_storage"
+2) docker run -p 6333:6333 -v "C:\Users\Kartik\qdrant_storage:/qdrant/storage" qdrant/qdrant
+
+then run the code build_vector_db.py by selecting the backend_venv . First activate the backend_venv then run :
+
+cd "backend + ai"
+For Activating the venv:  .\backend_venv_latest\Scripts\Activate.ps1 (PowerShell)
+python build_vector_db.py
+
+wait till all the preprocessing steps gets completed and the all the values gets  pushed into the vector database
+
+-----------------------------------------------------------------------------------------------------------------------
+
+In command Prompt in system so to run the qdrant server
+cd "C:/qdrant"
+qdrant.exe
+
+For first time build the vector database 
+cd "backend + ai"
+For Activating the venv:  .\backend_venv_latest\Scripts\Activate.ps1 (PowerShell)
+python build_vector_db.py
+
+-------------------------------------------------------------------------------------------------------------------------
+For further:
+
+In command Prompt in system so to run the qdrant vector db server
+cd "C:/qdrant"
+qdrant.exe
+
+
+then first run the main.py using powershell on vs code terminal
+# cd "backend + ai"
+# Activate: .\backend_venv_latest\Scripts\Activate.ps1 (PowerShell)
+# Run:  uvicorn backend:app --host 127.0.0.1 --port 8000
+
+
+and then "SmartCart" react vite app on vs code terminal using powershell (with below commands)
+cd "SmartCart"
+npm run dev
